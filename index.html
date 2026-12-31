@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>هدية رأس السنة 2027 — ليديا ✨</title>
+    <title>كادو خفيف ليك — ليديا ✨</title>
 
     <!-- استيراد Tailwind CSS للتنسيق المتجاوب -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -278,18 +278,24 @@
                 transform: translateY(0);
             }
         }
+
+        #front-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+        #after-letter { visibility: hidden; opacity: 0; transition: opacity 1s ease, visibility 1s; }
+        #after-letter.show { visibility: visible; opacity: 1; }
     </style>
 </head>
 <body class="flex flex-col items-center justify-center min-h-screen selection:bg-pink-500/30 selection:text-amber-200">
 
     <!-- كانفاس السماء والنجوم والألعاب النارية -->
     <canvas id="sky-canvas"></canvas>
+    <canvas id="front-canvas"></canvas>
+    <audio id="song" src="./finjan.mp3" preload="auto" loop></audio>
 
     <!-- زر التحكم بالصوت (يظهر عند بدء الاحتفال فقط) -->
     <div class="fixed top-4 left-4 z-30 pointer-events-none">
-        <button id="audio-toggle-btn" class="interactive hidden glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm flex items-center gap-2 text-amber-200 hover:border-amber-400/60 transition" title="تشغيل أو إيقاف اللحن">
+        <button id="audio-toggle-btn" class="interactive hidden glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm flex items-center gap-2 text-amber-200 hover:border-amber-400/60 transition" title="شعلي ولا حبسي الغنية">
             <span id="audio-icon">🔊</span>
-            <span id="audio-label" class="hidden sm:inline">إيقاف اللحن</span>
+            <span id="audio-label" class="hidden sm:inline">حبسي الغنية</span>
         </button>
     </div>
 
@@ -307,15 +313,15 @@
 
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-200 text-xs sm:text-sm mb-5">
                     <span>🔒</span>
-                    <span>هدية خاصة لليديا — مغلقة حتى منتصف الليل</span>
+                    <span>هينت: هذا ميساج عمري علابالي تحبي تشويق</span>
                 </div>
 
                 <h1 class="font-ruqaa text-[clamp(1.75rem,6vw,3rem)] gold-glow-text mb-3 leading-relaxed">
-                    عام جديد.. وبداية أجمل معكِ يا ليديا
+                    عام جديد.. ووخداخر معكِ يا قلبي
                 </h1>
 
                 <p class="text-slate-300 text-xs sm:text-base mb-7 max-w-md mx-auto leading-relaxed">
-                    المفاجأة تُفتح مع أول ثانية في 2027 بتوقيت الجزائر ✨
+                    كي يدخل العام الجديد تقدري تشوفي ميساج ✨
                 </p>
 
                 <!-- بطاقات العد التنازلي -->
@@ -340,7 +346,7 @@
 
                 <div class="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-slate-400">
                     <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
-                    <span>العد التنازلي مضبوط بدقة على توقيت الجزائر (UTC+1)</span>
+                    <span>الوقت مضبوط على توقيت الجزائر</span>
                 </div>
             </div>
         </section>
@@ -363,7 +369,7 @@
                 </h2>
 
                 <p class="text-slate-300 text-xs sm:text-sm mb-7 leading-relaxed">
-                    السماء تحتفل الآن.. ولكن أجمل ما في هذه السنة الجديدة ينتظركِ داخل هذه الرسالة.
+                    السما راهي تحتفل.. بصح أشب حاجة في هذا العام راهي تستنى فيك داخل هذي الرسالة.
                 </p>
 
                 <button id="open-letter-btn" class="glow-btn font-bold text-sm sm:text-base px-7 py-3.5 rounded-full cursor-pointer">
@@ -371,7 +377,7 @@
                 </button>
 
                 <p class="text-[11px] text-slate-400 mt-5">
-                    ✨ المِسي الشاشة في أي مكان لإطلاق المزيد من الألعاب النارية
+                    ✨ مسي الشاشة في أي بلاصة باش تزيدي الألعاب النارية
                 </p>
             </div>
         </section>
@@ -388,7 +394,7 @@
                 <div class="text-center mb-5 sm:mb-6">
                     <span class="inline-block text-pink-300 text-xs sm:text-sm mb-1">✨ 01 / 01 / 2027 ✨</span>
                     <h2 class="font-ruqaa text-[clamp(1.6rem,5.5vw,2.4rem)] gold-glow-text">
-                        إلى أغلى ما أملك.. ليديا ❤️
+                        لأغلى حاجة عندي.. ليديا ❤️
                     </h2>
                 </div>
 
@@ -406,8 +412,26 @@
             </article>
 
             <!-- بطاقة الصورة التذكارية القابلة للقلب (3D Flip Polaroid) -->
-            <div id="polaroid-wrapper" class="flex flex-col items-center opacity-0 transition-opacity duration-1000 pb-6">
-                <div class="flip-scene" id="polaroid-card" role="button" tabindex="0" aria-label="اضغطي لقلب الصورة التذكارية">
+            <div id="after-letter" class="w-full flex flex-col items-center gap-8 pb-6">
+
+            <div class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center">
+                <h3 class="font-ruqaa text-3xl gold-glow-text mb-5">علاش نحبك</h3>
+                <ul class="font-amiri text-xl sm:text-2xl leading-loose text-slate-100">
+                    <li>تفهميني 🤍</li>
+                    <li>تصبري 🌷</li>
+                    <li>حلوة ✨</li>
+                </ul>
+                <p class="font-ruqaa text-2xl sm:text-3xl pink-glow-text mt-5 leading-relaxed">واهم حاجة بيسك نتي شمسي وراكي مضويتلي حياتي ☀️</p>
+            </div>
+
+            <div class="glass-card w-full rounded-3xl p-6 text-center">
+                <p class="text-slate-300 text-sm">صار لنا مع بعض</p>
+                <p class="text-5xl font-extrabold gold-glow-text tabular-nums my-2"><span id="together-days">0</span> يوم</p>
+                <p class="text-slate-400 text-xs">من أكتوبر 2026 ❤️</p>
+            </div>
+
+            <div id="polaroid-wrapper" class="flex flex-col items-center">
+                <div class="flip-scene" id="polaroid-card" role="button" tabindex="0" aria-label="كليكي باش تقلبي التصويرة">
                     <div class="flip-card" id="flip-card-inner">
 
                         <!-- الجهة الخلفية الظاهرة أولاً -->
@@ -418,7 +442,7 @@
                                 ذكرى غالية
                             </p>
                             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed px-2 mb-5">
-                                اضغطي هنا لقلب الصورة ❤️
+                                كليكي هنا باش تقلبي التصويرة ❤️
                             </p>
                             <span class="inline-flex items-center gap-1.5 text-[11px] text-amber-200/80 border border-amber-300/30 rounded-full px-3.5 py-1 bg-amber-400/10">
                                 <span>✨</span>
@@ -442,7 +466,7 @@
                                 <!-- معالجة ذكية في حال لم تتوفر الصورة بعد -->
                                 <div id="photo-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-800 to-slate-950 text-amber-200">
                                     <span class="text-4xl mb-2">📸❤️</span>
-                                    <p class="text-xs sm:text-sm font-semibold">أجمل صورة تجمعنا</p>
+                                    <p class="text-xs sm:text-sm font-semibold">أشب تصويرة فينا</p>
                                     <p class="text-[11px] text-slate-400 mt-1" dir="ltr">./us.jpg</p>
                                 </div>
                             </div>
@@ -462,9 +486,13 @@
                 </div>
 
                 <p class="text-xs text-slate-400 mt-4 text-center">
-                    اضغطي على البطاقة لقلبها ومشاهدة القلوب ✨
+                    كليكي على الكارطة باش تقلبيها وتشوفي القلوب ✨
                 </p>
             </div>
+
+            <button id="replay-btn" type="button" class="glow-btn font-bold text-sm px-7 py-3 rounded-full cursor-pointer">عاودي اقراي الرسالة 💌</button>
+            </div>
+
 
         </section>
     </main>
@@ -493,7 +521,8 @@
         const typedTextEl = document.getElementById('typed-text');
         const cursorEl = document.getElementById('typewriter-cursor');
         const signatureEl = document.getElementById('letter-signature');
-        const polaroidWrapper = document.getElementById('polaroid-wrapper');
+        const afterLetter = document.getElementById('after-letter');
+        const song = document.getElementById('song');
         const polaroidCard = document.getElementById('polaroid-card');
         const flipCardInner = document.getElementById('flip-card-inner');
         const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -529,9 +558,15 @@
             secondsEl.textContent = padZero(seconds);
         }
 
-        // تحديث العد التنازلي فوراً وكل ثانية
-        updateCountdown();
-        const countdownInterval = setInterval(updateCountdown, 1000);
+        // يتم تشغيل العداد في آخر الكود، بعد تعريف كل شيء
+        let countdownInterval = null;
+
+        /* عداد "صار لنا مع بعض" — بدّل اليوم هنا إذا لم يكن 1 أكتوبر */
+        const TOGETHER_SINCE_MS = new Date('2026-10-01T00:00:00+01:00').getTime();
+        function updateTogether() {
+            document.getElementById('together-days').textContent =
+                Math.max(0, Math.floor((Date.now() - TOGETHER_SINCE_MS) / 86400000));
+        }
 
         /* =====================================================================
            3. لحظة الاحتفال (عند 00:00 بتوقيت الجزائر)
@@ -557,7 +592,8 @@
             isLetterOpened = true;
 
             // تشغيل اللحن الرومانسي الهادئ (Web Audio API)
-            startRomanticMelody();
+            startSong();
+            updateTogether();
             audioToggleBtn.classList.remove('hidden');
 
             // إظهار شاشة الرسالة
@@ -573,28 +609,50 @@
             startTypewriterEffect(LOVE_LETTER);
         });
 
+        let typingTimer = null;
+        let followTyping = true;
+
+        // إذا حركت الصفحة بيدها نتوقف عن النزول التلقائي
+        ['wheel', 'touchmove'].forEach((type) =>
+            window.addEventListener(type, () => { followTyping = false; }, { passive: true }));
+
         function startTypewriterEffect(text) {
-            const chars = Array.from(text); // يدعم الرموز التعبيرية (Emojis) بشكل سليم
+            const chars = Array.from(text);
             let index = 0;
+            clearTimeout(typingTimer);
+            followTyping = true;
             typedTextEl.textContent = '';
+            cursorEl.style.display = 'inline-block';
+            signatureEl.classList.add('opacity-0');
+            afterLetter.classList.remove('show');
 
             function typeNext() {
                 if (index < chars.length) {
-                    typedTextEl.textContent += chars[index];
-                    index++;
-                    const delay = chars[index - 1] === '\n' ? 220 : 38;
-                    setTimeout(typeNext, delay);
+                    typedTextEl.textContent += chars[index++];
+                    if (followTyping) {
+                        const over = cursorEl.getBoundingClientRect().bottom - window.innerHeight * 0.8;
+                        if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+                    }
+                    typingTimer = setTimeout(typeNext, chars[index - 1] === '\n' ? 220 : 38);
                 } else {
                     cursorEl.style.display = 'none';
                     signatureEl.classList.remove('opacity-0');
-                    setTimeout(() => {
-                        polaroidWrapper.classList.remove('opacity-0');
+                    typingTimer = setTimeout(() => {
+                        afterLetter.classList.add('show');
+                        if (followTyping) {
+                            typingTimer = setTimeout(() => afterLetter.scrollIntoView({ behavior: 'smooth', block: 'start' }), 1200);
+                        }
                     }, 450);
                 }
             }
 
-            setTimeout(typeNext, 400);
+            typingTimer = setTimeout(typeNext, 400);
         }
+
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startTypewriterEffect(LOVE_LETTER);
+        });
 
         /* =====================================================================
            5. قلب بطاقة الصورة التذكارية (3D Flip) وتطاير القلوب
@@ -649,202 +707,176 @@
         /* =====================================================================
            6. محرك اللحن الرومانسي الهادئ (Web Audio API بدون ملفات خارجية)
            ===================================================================== */
-        let audioCtx = null;
         let isMuted = false;
+        let audioCtx = null;
         let melodyTimer = null;
-
-        // نغمات هادئة على سلم رومانسي دافئ
-        const melodyNotes = [
-            261.63, 329.63, 392.00, 493.88,
-            440.00, 392.00, 329.63, 293.66,
-            261.63, 329.63, 392.00, 523.25,
-            493.88, 392.00, 329.63, 261.63
+        let chordIndex = 0;
+        // لحن احتياطي دافئ، يشتغل فقط إذا لم يوجد finjan.mp3
+        const chords = [
+            [130.81, 261.63, 329.63, 392.00, 493.88],
+            [110.00, 220.00, 261.63, 329.63, 392.00],
+            [87.31, 174.61, 220.00, 261.63, 329.63],
+            [98.00, 196.00, 246.94, 293.66, 392.00]
         ];
-        let noteIndex = 0;
 
-        function playSoftNote(freq) {
-            if (!audioCtx || isMuted) return;
-            try {
+        function playChord() {
+            if (isMuted) return;
+            const notes = chords[chordIndex++ % chords.length];
+            notes.forEach((freq, i) => {
+                const t = audioCtx.currentTime + i * 0.28;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.15);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.45);
-
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.exponentialRampToValueAtTime(0.03, t + 0.2);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 3);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 1.5);
-            } catch (err) {
-                // تجاهل أي خطأ صوتي في المتصفح
-            }
+                osc.start(t);
+                osc.stop(t + 3.1);
+            });
         }
 
-        function startRomanticMelody() {
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return;
-                if (!audioCtx) {
-                    audioCtx = new AudioContextClass();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-                if (melodyTimer) return;
+        function startFallbackMelody() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx || melodyTimer) return;
+            audioCtx = audioCtx || new Ctx();
+            audioCtx.resume();
+            playChord();
+            melodyTimer = setInterval(playChord, 2600);
+        }
 
-                playSoftNote(melodyNotes[noteIndex++ % melodyNotes.length]);
-                melodyTimer = setInterval(() => {
-                    if (!isMuted) {
-                        playSoftNote(melodyNotes[noteIndex++ % melodyNotes.length]);
-                    }
-                }, 850);
-            } catch (err) {
-                // تجاهل
-            }
+        function startSong() {
+            song.volume = 0.8;
+            song.play().catch(startFallbackMelody);
         }
 
         audioToggleBtn.addEventListener('click', () => {
             isMuted = !isMuted;
+            song.muted = isMuted;
+            if (!isMuted && !melodyTimer) song.play().catch(startFallbackMelody);
             audioIcon.textContent = isMuted ? '🔇' : '🔊';
-            audioLabel.textContent = isMuted ? 'تشغيل اللحن' : 'إيقاف اللحن';
+            audioLabel.textContent = isMuted ? 'شعلي الغنية' : 'حبسي الغنية';
         });
 
         /* =====================================================================
-           7. كانفاس النجوم المتلألئة والألعاب النارية التفاعلية (HTML5 Canvas)
+           7. النجوم والألعاب النارية
            ===================================================================== */
         const canvas = document.getElementById('sky-canvas');
         const ctx = canvas.getContext('2d');
+        const front = document.getElementById('front-canvas'); // ألعاب اللمس فوق البطاقات
+        const frontCtx = front.getContext('2d');
 
-        let width = 0;
-        let height = 0;
-        let stars = [];
-        let particles = [];
-        let autoFireworkTimer = 0;
+        const isWeakDevice = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+        const isSmall = window.innerWidth < 600;
+        const BURST_SIZE = isWeakDevice ? 24 : isSmall ? 36 : 60;
+        const MAX_PARTICLES = isWeakDevice ? 150 : 420;
+
+        let width = 0, height = 0, stars = [], particles = [];
+        let autoFireworkTimer = 0, lastFrame = 0;
 
         function resizeCanvas() {
+            const widthChanged = width !== window.innerWidth;
             width = window.innerWidth;
             height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
-            initStars();
+            canvas.width = front.width = width;
+            canvas.height = front.height = height;
+            if (widthChanged) initStars();
         }
 
         function initStars() {
-            const count = Math.min(130, Math.floor((width * height) / 9000));
-            stars = [];
-            for (let i = 0; i < count; i++) {
-                stars.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * 1.6 + 0.4,
-                    alpha: Math.random(),
-                    speed: Math.random() * 0.015 + 0.004
-                });
-            }
+            const count = Math.min(isWeakDevice ? 70 : 130, Math.floor((width * height) / 9000));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.6 + 0.4,
+                alpha: Math.random(),
+                speed: Math.random() * 0.015 + 0.004
+            }));
         }
 
-        function createFireworkBurst(x, y) {
+        function createFireworkBurst(x, y, onTop = false) {
             const palette = ['#f5d061', '#f472b6', '#38bdf8', '#fb7185', '#fde047', '#c084fc', '#ffffff'];
             const mainColor = palette[Math.floor(Math.random() * palette.length)];
-            const particleCount = window.innerWidth < 600 ? 45 : 70;
-
-            for (let i = 0; i < particleCount; i++) {
-                const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.2;
+            for (let i = 0; i < BURST_SIZE; i++) {
+                const angle = (Math.PI * 2 * i) / BURST_SIZE + (Math.random() - 0.5) * 0.2;
                 const speed = Math.random() * 4.8 + 1.4;
                 particles.push({
-                    x,
-                    y,
+                    x, y, onTop,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
                     alpha: 1,
                     decay: Math.random() * 0.016 + 0.012,
                     color: Math.random() > 0.25 ? mainColor : '#ffffff',
-                    size: Math.random() * 2.4 + 1.1,
-                    gravity: 0.055
+                    size: Math.random() * 2.4 + 1.1
                 });
             }
+            if (particles.length > MAX_PARTICLES) particles.splice(0, particles.length - MAX_PARTICLES);
         }
 
         function launchOpeningFireworks() {
             for (let i = 0; i < 6; i++) {
-                setTimeout(() => {
-                    createFireworkBurst(
-                        width * (0.18 + Math.random() * 0.64),
-                        height * (0.16 + Math.random() * 0.35)
-                    );
-                }, i * 320);
+                setTimeout(() => createFireworkBurst(
+                    width * (0.18 + Math.random() * 0.64),
+                    height * (0.16 + Math.random() * 0.35)
+                ), i * 320);
             }
         }
 
-        // إطلاق ألعاب نارية عند النقر أو اللمس على الشاشة بعد بدء الاحتفال
-        canvas.addEventListener('pointerdown', (e) => {
-            if (!isCelebrationStarted) return;
-            createFireworkBurst(e.clientX, e.clientY);
+        // اللمس في أي مكان (حتى فوق البطاقات)، ما عدا الأزرار والصورة
+        document.addEventListener('click', (e) => {
+            if (!isCelebrationStarted || e.target.closest('button, #polaroid-card')) return;
+            createFireworkBurst(e.clientX, e.clientY, true);
         });
 
-        function animateSky() {
-            // مسح تدريجي يعطي ذيلاً جميلاً للألعاب النارية
+        function animateSky(now = 0) {
+            requestAnimationFrame(animateSky);
+            if (now - lastFrame < 15) return; // حد أقصى 60 صورة في الثانية
+            lastFrame = now;
+
             ctx.fillStyle = isCelebrationStarted ? 'rgba(5, 8, 22, 0.22)' : 'rgba(5, 8, 22, 0.45)';
             ctx.fillRect(0, 0, width, height);
+            frontCtx.clearRect(0, 0, width, height);
 
-            // رسم النجوم المتلألئة
             for (const s of stars) {
                 s.alpha += s.speed;
                 if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
                 ctx.beginPath();
                 ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 248, 225, ${s.alpha})`;
+                ctx.fillStyle = `rgba(255, 248, 225, ${Math.min(1, Math.max(0, s.alpha))})`;
                 ctx.fill();
             }
 
-            // ألعاب نارية تلقائية مستمرة بهدوء بعد منتصف الليل
-            if (isCelebrationStarted) {
-                autoFireworkTimer++;
-                if (autoFireworkTimer > 75) {
-                    autoFireworkTimer = 0;
-                    createFireworkBurst(
-                        width * (0.15 + Math.random() * 0.7),
-                        height * (0.14 + Math.random() * 0.38)
-                    );
-                }
+            if (isCelebrationStarted && ++autoFireworkTimer > (isWeakDevice ? 120 : 80)) {
+                autoFireworkTimer = 0;
+                createFireworkBurst(width * (0.15 + Math.random() * 0.7), height * (0.14 + Math.random() * 0.38));
             }
 
-            // تحديث ورسم جزيئات الألعاب النارية
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += p.gravity;
+                p.vy += 0.055;
                 p.vx *= 0.985;
                 p.alpha -= p.decay;
-
-                if (p.alpha <= 0) {
-                    particles.splice(i, 1);
-                    continue;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = p.alpha;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = p.color;
-                ctx.fill();
-                ctx.restore();
+                if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+                const c = p.onTop ? frontCtx : ctx;
+                c.globalAlpha = p.alpha;
+                c.fillStyle = p.color;
+                c.beginPath();
+                c.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                c.fill();
+                c.globalAlpha = 1;
             }
-
-            requestAnimationFrame(animateSky);
         }
 
+        /* ===== التشغيل: فوراً، دون انتظار تحميل الصورة ===== */
         window.addEventListener('resize', resizeCanvas);
-        window.onload = function () {
-            resizeCanvas();
-            animateSky();
-        };
+        resizeCanvas();
+        animateSky();
+        countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
     </script>
 </body>
 </html>
