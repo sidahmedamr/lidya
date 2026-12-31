@@ -490,6 +490,15 @@
                 </p>
             </div>
 
+            <div class="glass-card w-full rounded-3xl p-6 text-center">
+                <h3 class="font-ruqaa text-3xl gold-glow-text mb-2">فوكال ليك 💋</h3>
+                <p class="text-slate-300 text-sm mb-4">اسمعيه وحدك 🤫</p>
+                <audio id="voice" controls preload="metadata" class="w-full" dir="ltr">
+                    <source src="./kiss.ogg" type="audio/ogg">
+                    <source src="./kiss.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
             <div class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center">
                 <h3 class="font-ruqaa text-3xl gold-glow-text mb-4">قداه قوية علاقتنا؟ 💞</h3>
                 <p id="quiz-step" class="text-xs text-slate-400 mb-3"></p>
@@ -770,7 +779,7 @@
         audioToggleBtn.addEventListener('click', () => {
             isMuted = !isMuted;
             song.muted = isMuted;
-            if (!isMuted && !melodyTimer) song.play().catch(startFallbackMelody);
+            if (!isMuted && !melodyTimer && voice.paused) song.play().catch(startFallbackMelody);
             audioIcon.textContent = isMuted ? '🔇' : '🔊';
             audioLabel.textContent = isMuted ? 'شعلي الغنية' : 'حبسي الغنية';
         });
@@ -841,7 +850,7 @@
 
         // اللمس في أي مكان (حتى فوق البطاقات)، ما عدا الأزرار والصورة
         document.addEventListener('click', (e) => {
-            if (!isCelebrationStarted || e.target.closest('button, #polaroid-card')) return;
+            if (!isCelebrationStarted || e.target.closest('button, audio, #polaroid-card')) return;
             createFireworkBurst(e.clientX, e.clientY, true);
         });
 
@@ -945,6 +954,16 @@
             const r = yesBtn.getBoundingClientRect();
             spawnFloatingHearts(r.left + r.width / 2, r.top, 14);
         });
+
+        /* ===== الفوكال: الموسيقى تحبس حتى يخلاص ===== */
+        const voice = document.getElementById('voice');
+        voice.addEventListener('play', () => {
+            song.pause();
+            clearInterval(melodyTimer);
+            melodyTimer = null;
+            if (audioCtx) audioCtx.suspend();
+        });
+        voice.addEventListener('pause', startSong); // يخدم ثاني كي يخلاص الفوكال
 
         /* ===== التشغيل: فوراً، دون انتظار تحميل الصورة ===== */
         window.addEventListener('resize', resizeCanvas);
