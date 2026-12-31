@@ -394,7 +394,7 @@
                 <div class="text-center mb-5 sm:mb-6">
                     <span class="inline-block text-pink-300 text-xs sm:text-sm mb-1">✨ 01 / 01 / 2027 ✨</span>
                     <h2 class="font-ruqaa text-[clamp(1.6rem,5.5vw,2.4rem)] gold-glow-text">
-                        لأغلى بنادم عندي.. ليديا ❤️
+                        لأغلى حاجة عندي.. ليديا ❤️
                     </h2>
                 </div>
 
@@ -415,13 +415,13 @@
             <div id="after-letter" class="w-full flex flex-col items-center gap-8 pb-6">
 
             <div class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center">
-                <h3 class="font-ruqaa text-3xl gold-glow-text mb-5">?علاش نحبك</h3>
+                <h3 class="font-ruqaa text-3xl gold-glow-text mb-5">علاش نحبك</h3>
                 <ul class="font-amiri text-xl sm:text-2xl leading-loose text-slate-100">
-                    <li>حنينة 🤍</li>
-                    <li>صبورة 🌷</li>
-                    <li>تاعونيني في باركور ✨</li>
+                    <li>تفهميني 🤍</li>
+                    <li>تصبري 🌷</li>
+                    <li>حلوة ✨</li>
                 </ul>
-                <p class="font-ruqaa text-2xl sm:text-3xl pink-glow-text mt-5 leading-relaxed">واهم حاجة بيسك نتي شمسي وراكي مضويتلي حياتي ديجا منحتاجش سبة☀️</p>
+                <p class="font-ruqaa text-2xl sm:text-3xl pink-glow-text mt-5 leading-relaxed">واهم حاجة بيسك نتي شمسي وراكي مضويتلي حياتي ☀️</p>
             </div>
 
             <div class="glass-card w-full rounded-3xl p-6 text-center">
@@ -439,10 +439,10 @@
                             <div class="flip-back-inner-border"></div>
                             <div class="text-4xl sm:text-5xl mb-4 drop-shadow-[0_0_15px_rgba(244,114,182,0.75)] animate-pulse">❤️</div>
                             <p class="font-ruqaa text-2xl sm:text-3xl gold-glow-text mb-3">
-                                سوفونير
+                                ذكرى غالية
                             </p>
                             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed px-2 mb-5">
-                                كليكي هنا باش تشوفي التصويرة ❤️
+                                كليكي هنا باش تقلبي التصويرة ❤️
                             </p>
                             <span class="inline-flex items-center gap-1.5 text-[11px] text-amber-200/80 border border-amber-300/30 rounded-full px-3.5 py-1 bg-amber-400/10">
                                 <span>✨</span>
@@ -488,6 +488,21 @@
                 <p class="text-xs text-slate-400 mt-4 text-center">
                     كليكي على الكارطة باش تقلبيها وتشوفي القلوب ✨
                 </p>
+            </div>
+
+            <div class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center">
+                <h3 class="font-ruqaa text-3xl gold-glow-text mb-4">قداه قوية علاقتنا؟ 💞</h3>
+                <p id="quiz-step" class="text-xs text-slate-400 mb-3"></p>
+                <p id="quiz-question" class="font-amiri text-2xl text-slate-100 mb-4" aria-live="polite"></p>
+                <div id="quiz-options" class="flex flex-col gap-3"></div>
+            </div>
+
+            <div class="glass-card w-full rounded-3xl p-6 sm:p-8 text-center overflow-hidden">
+                <h3 id="love-title" class="font-ruqaa text-3xl gold-glow-text mb-6" aria-live="polite">تحبيني؟ 🥺</h3>
+                <div class="flex items-center justify-center gap-4 min-h-[140px]">
+                    <button id="love-yes" type="button" class="glow-btn font-bold px-8 py-3 rounded-full cursor-pointer">إيه ❤️</button>
+                    <button id="love-no" type="button" class="px-8 py-3 rounded-full border border-slate-500 text-slate-300 cursor-pointer transition-transform duration-200">لا 🙄</button>
+                </div>
             </div>
 
             <button id="replay-btn" type="button" class="glow-btn font-bold text-sm px-7 py-3 rounded-full cursor-pointer">عاودي اقراي الرسالة 💌</button>
@@ -870,6 +885,66 @@
                 c.globalAlpha = 1;
             }
         }
+
+        /* ===== لعبة قوة العلاقة: كل جواب عندو نقاط (3 ، 2 ، 1) — بدّل الأسئلة كيما تحب ===== */
+        const QUIZ = [
+            ['كي تكوني مقلقة، شكون أول واحد تحكيلو؟', ['نتا بلا ما نخمم', 'مرات نتا', 'نخليها في قلبي']],
+            ['كي نتناقشو ولا نزعفو، واش يصرا؟', ['نهدرو ونتفاهمو', 'نسكتو شوية ومن بعد نرجعو', 'كل واحد يشد رايو']],
+            ['قداه تحسي روحك مرتاحة معايا؟', ['بزاف، كيما راني', 'مليح', 'مازال نحشم شوية']],
+            ['واش رايك في المستقبل تاعنا؟', ['نشوفك فيه', 'نتمنى', 'مازال ما خممتش']],
+            ['كي نوحشك واش ديري؟', ['نقولهالك ديراكت', 'نبعثلك حاجة باش تفهم', 'نستنى حتى تبعث نتا']]
+        ];
+        let quizIndex = 0, quizScore = 0, quizResult = 'ما لعبتش اللعبة';
+
+        function renderQuiz() {
+            const step = document.getElementById('quiz-step');
+            const question = document.getElementById('quiz-question');
+            const options = document.getElementById('quiz-options');
+            const button = (label, onClick) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'w-full rounded-2xl border border-amber-300/30 bg-white/5 hover:bg-pink-500/20 px-4 py-3 text-sm text-slate-100 cursor-pointer';
+                b.textContent = label;
+                b.addEventListener('click', onClick);
+                options.appendChild(b);
+            };
+            options.textContent = '';
+
+            if (quizIndex < QUIZ.length) {
+                const [text, answers] = QUIZ[quizIndex];
+                step.textContent = `سؤال ${quizIndex + 1} من ${QUIZ.length}`;
+                question.textContent = text;
+                answers.forEach((answer, i) => button(answer, () => { quizScore += 3 - i; quizIndex++; renderQuiz(); }));
+                return;
+            }
+
+            const percent = Math.round((quizScore / (QUIZ.length * 3)) * 100);
+            const verdict = percent >= 85 ? 'علاقتنا قوية بزاف، ربي يحفظها ❤️'
+                : percent >= 60 ? 'علاقتنا مليحة، ومازال نزيدو نقووها 🌷'
+                : 'لازملنا قعدة وهدرة مع بعض، وأنا هنا 🤍';
+            quizResult = `${percent}% — ${verdict}`;
+            step.textContent = 'النتيجة تاعك';
+            question.textContent = quizResult;
+            button('عاودي اللعبة', () => { quizIndex = quizScore = 0; renderQuiz(); });
+        }
+        renderQuiz();
+
+        /* ===== زر تحبيني: "لا" تهرب ===== */
+        const noBtn = document.getElementById('love-no');
+        const yesBtn = document.getElementById('love-yes');
+        let side = 1;
+        function runAway(e) {
+            e.preventDefault();
+            side = -side;
+            noBtn.style.transform = `translate(${side * (20 + Math.random() * 50)}px, ${(Math.random() < 0.5 ? -1 : 1) * (35 + Math.random() * 20)}px)`;
+        }
+        ['pointerenter', 'pointerdown', 'click'].forEach(type => noBtn.addEventListener(type, runAway));
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('love-title').textContent = 'وأنا نحبك كثر يا ليديا ❤️';
+            noBtn.style.display = 'none';
+            const r = yesBtn.getBoundingClientRect();
+            spawnFloatingHearts(r.left + r.width / 2, r.top, 14);
+        });
 
         /* ===== التشغيل: فوراً، دون انتظار تحميل الصورة ===== */
         window.addEventListener('resize', resizeCanvas);
